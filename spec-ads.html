@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spec ads · Harsh Kumar Singh</title>
+<meta name="description" content="Harsh Kumar Singh, motion designer in Noida. Motion, UX motion, animation and social content.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Manrope:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&text=%E5%AE%9F%E9%A8%93%E8%A8%98%E9%8C%B2&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>.ph{position:relative;padding:max(240px,28vh) 40px 0;overflow:hidden}
+.ph>*:not(.wash){position:relative;z-index:1}
+.ph .wash{position:absolute;z-index:0;left:0;right:0;bottom:0;height:46%;background:linear-gradient(var(--paper),var(--wash));transform-origin:bottom;transform:scaleY(0);transition:transform 1.6s var(--out) .4s}
+.ph.in .wash{transform:none}
+.ph .eyebrow{color:#3A3936;margin:0 0 12px}
+.ph .subt{margin:0 0 18px;font-size:20px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .2s,transform 1s var(--out) .2s}
+.ph.in .subt{opacity:1;transform:none}
+.ph h1{font-size:clamp(70px,13vw,210px);letter-spacing:-.04em;line-height:.92;white-space:nowrap}
+.ph h1 .tch{display:inline-block;opacity:0;color:var(--amb);transform:translateY(18px);transition:opacity .6s,transform .8s var(--out),color 1.2s ease .3s}
+.ph.in h1 .tch{opacity:1;transform:none;color:inherit}
+.ph .refl{font-size:clamp(70px,13vw,210px);letter-spacing:-.04em;line-height:.92;white-space:nowrap;transform:scaleY(-1);opacity:.09;margin-top:2px;height:.42em;overflow:hidden;-webkit-mask-image:linear-gradient(to top,transparent 20%,#000);mask-image:linear-gradient(to top,transparent 20%,#000);animation:ripple 6s ease-in-out infinite alternate}
+@keyframes ripple{to{transform:scaleY(-1) skewX(1.5deg)}}
+.player{position:relative;margin:0 auto;background:#0F0E0C;aspect-ratio:var(--ar);width:min(calc(100% - 80px),calc(82vh * var(--arn)));overflow:hidden;z-index:2}
+.player img,.player video{width:100%;height:100%;object-fit:cover;display:block}
+.player video{object-fit:contain;background:#0F0E0C}
+.player .play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border-radius:50%;border:1px solid #F3F2EE;color:#F3F2EE;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .5s var(--out),background .3s,color .3s,border-color .3s}
+.player .play:hover{transform:scale(1.08);background:var(--amb);border-color:var(--amb);color:var(--ink)}
+.player .now{position:absolute;left:18px;top:16px;margin:0;color:#F3F2EE;background:rgba(0,0,0,.5);padding:7px 11px;font-size:10px;pointer-events:none;transition:opacity .4s}
+.player.playing .now{opacity:0}
+.facts3{display:grid;grid-template-columns:2fr 1fr 1fr;margin:40px 40px 0;border-top:1px solid var(--ink);padding-top:22px;gap:30px}
+.facts3 dt{color:#3A3936;margin-bottom:8px}.facts3 dd{margin:0;font-size:18px}
+.ul{border-bottom:1px solid var(--amb)}
+.sboard{padding:110px 40px 0}
+.shead{display:flex;align-items:baseline;gap:26px;margin-bottom:26px}
+.shead .eyebrow{margin:0;color:#3A3936}
+.frames{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+.fr button{all:unset;display:block;width:100%;cursor:pointer;position:relative}
+.fr .fn{position:absolute;left:0;top:0;font-size:11px;color:var(--ink)}
+.fr .ft{display:block;text-align:right;padding-left:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:var(--mute);margin-bottom:8px;min-height:14px}
+.fi{position:relative;display:block;aspect-ratio:16/9;background:#15140F;outline:1px solid var(--ink);outline-offset:6px;overflow:hidden}
+.fi img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.1);transition:filter .5s,transform .8s var(--out)}
+.fr button:hover .fi img,.fr button:focus-visible .fi img{filter:none;transform:scale(1.04)}
+.fr{opacity:0;transform:translateY(16px);transition:opacity .7s ease var(--d),transform .9s var(--out) var(--d)}
+.frames.in .fr{opacity:1;transform:none}
+.chap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:110px 40px 0}
+.chap.flip>div{order:2}
+.chap .cart{width:100%;max-height:520px;object-fit:contain}
+.chap h2{font-size:clamp(32px,3vw,46px);margin-bottom:22px}.chap .eyebrow{color:#3A3936;margin:0 0 14px}
+.chap p{margin:0 0 16px;font-size:18px;color:var(--ink2);max-width:620px}
+.steps5{margin:0;padding-left:22px;font-size:18px;color:var(--ink2);display:grid;gap:10px}
+.more{padding:110px 40px 0}
+.more .eyebrow{color:#3A3936;margin:0 0 26px}
+.tiles{list-style:none;margin:0;padding:0;columns:4 240px;column-gap:22px}
+.tiles li{break-inside:avoid;margin-bottom:26px}
+.tile{all:unset;display:block;width:100%;cursor:pointer}
+.tile .tv{position:relative;display:block;background:#15140F;overflow:hidden}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--out)}
+.tile video{position:absolute;inset:0}
+.tile:hover img{transform:scale(1.04)}
+.tile .tt{display:inline-block;margin-top:10px;font-size:11px}
+.tile .td{float:right;margin-top:10px;font-size:11px;color:var(--mute)}
+.tile.on .tt{border-bottom:1px solid var(--amb)}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;padding:110px 40px 0}
+.gal img{width:100%;height:auto}
+.next{display:block;margin-top:140px;border-top:1px solid var(--ink);padding:30px 40px 120px;position:relative;overflow:hidden}
+.next .caps{color:#3A3936}
+.next b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:600;font-size:clamp(60px,10vw,170px);letter-spacing:-.04em;line-height:1;margin-top:20px;transition:transform .8s var(--out)}
+.next:hover b{transform:translateX(24px)}
+.next .canopy{position:absolute;right:2vw;top:-4vw;width:34vw;pointer-events:none}
+@media (max-width:820px){.ph{padding:170px 20px 0}.player{width:calc(100% - 40px)}.facts3{margin-left:20px;margin-right:20px;grid-template-columns:1fr}.chap{grid-template-columns:1fr}.chap.flip>div{order:0}.sboard,.chap,.more,.gal{padding-left:20px;padding-right:20px}.frames{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr}.shead{flex-direction:column;gap:6px}}
+.process{padding:120px 40px 0}
+.process>.eyebrow{color:#3A3936;margin:0 0 14px}
+.process>h2{font-size:clamp(32px,3vw,46px);margin-bottom:50px}
+.psteps{list-style:none;margin:0;padding:0;display:grid;gap:90px}
+.pstep{display:grid;grid-template-columns:1fr 1.7fr;gap:50px;align-items:center;border-top:1px solid var(--ink);padding-top:26px}
+.pstep:nth-child(even) .ptxt{order:2}
+.ptxt .pn{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:600;font-size:64px;line-height:1;color:var(--amb);margin-bottom:14px}
+.ptxt h3{font-size:clamp(22px,2vw,30px);line-height:1.15;max-width:420px}
+.pmed{display:grid;gap:18px}
+.pstep.two .pmed{grid-template-columns:1.6fr 1fr;align-items:start}
+.pmed img,.pmed video{width:100%;height:auto;display:block;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.refs{padding:110px 40px 0}
+.refs .eyebrow{color:#3A3936;margin:0 0 22px}
+.refs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+.refs img{width:100%;height:220px;object-fit:cover;filter:grayscale(.6);transition:filter .5s}
+.refs li:hover img{filter:none}
+.pnote{padding:60px 40px 0;font-size:30px}
+@media (max-width:820px){.process,.refs,.pnote{padding-left:20px;padding-right:20px}.pstep,.pstep.two .pmed{grid-template-columns:1fr}.pstep:nth-child(even) .ptxt{order:0}.refs ul{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-enter>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<div id="tv" aria-hidden="true"></div><div id="tvline" aria-hidden="true"></div>
+<header class="top">
+<a class="logo" href="index.html" aria-label="Harsh Kumar Singh, home">HK</a>
+<nav class="nav" aria-label="Main menu">
+<a href="index.html" class="hide-m" data-roll>Home</a>
+<a href="index.html#work" data-roll>Work</a>
+<a href="index.html#profile" class="hide-m" data-roll>Profile</a>
+<a href="index.html#do" class="hide-m" data-roll>Skills</a>
+<a href="#contact" class="contact" data-roll>Contact</a>
+</nav>
+</header>
+<main>
+<section class="ph" style="--wash:#C2A27A" aria-labelledby="t">
+<span class="wash" aria-hidden="true"></span>
+<p class="eyebrow caps">Experiment 003 &#183; Ads</p>
+<p class="subt">Spec ads and commercials, made to sell in three seconds</p>
+<h1 id="t" class="disp" aria-label="Spec ads" style=""><span class="tch" style="transition-delay:0.35s">S</span><span class="tch" style="transition-delay:0.40s">p</span><span class="tch" style="transition-delay:0.45s">e</span><span class="tch" style="transition-delay:0.50s">c</span><span class="tch" style="transition-delay:0.55s">&nbsp;</span><span class="tch" style="transition-delay:0.60s">a</span><span class="tch" style="transition-delay:0.65s">d</span><span class="tch" style="transition-delay:0.70s">s</span></h1>
+<p class="refl disp" aria-hidden="true" style="">Spec ads</p>
+</section>
+<div class="player" data-r style="--ar:1024/576;--arn:1.7778" data-src="video/gritzo.mp4"><img src="video/gritzo.jpg" alt="Spec ads: Gritzo, first frame"><button class="play" type="button" aria-label="Play Gritzo"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 3l13 8-13 8z" fill="currentColor"/></svg></button><p class="now caps">Gritzo</p></div>
+<dl class="facts3" data-r><div><dt class="caps">Role</dt><dd>Concept, design, animation</dd></div><div><dt class="caps">Year</dt><dd>2026</dd></div><div></div></dl>
+<section class="sboard" aria-labelledby="sb-h"><div class="shead"><p class="eyebrow caps" id="sb-h">Storyboard</p><p class="hand" aria-hidden="true">frames pulled from the films. click one to play from there</p></div><ol class="frames"><li class="fr" style="--d:0ms"><button type="button" data-film="razorpay" data-t="22" aria-label="Play Razorpay from 00:22"><span class="fn caps">01</span><span class="ft caps">Razorpay &#183; 00:22</span><span class="fi"><img src="img/sb/spec-ads-01.jpg" alt="" loading="lazy"></span></button></li><li class="fr" style="--d:70ms"><button type="button" data-film="razorpay" data-t="14" aria-label="Play Razorpay from 00:14"><span class="fn caps">02</span><span class="ft caps">Razorpay &#183; 00:14</span><span class="fi"><img src="img/sb/spec-ads-02.jpg" alt="" loading="lazy"></span></button></li><li class="fr" style="--d:140ms"><button type="button" data-film="district" data-t="17" aria-label="Play District from 00:17"><span class="fn caps">03</span><span class="ft caps">District &#183; 00:17</span><span class="fi"><img src="img/sb/spec-ads-03.jpg" alt="" loading="lazy"></span></button></li><li class="fr" style="--d:210ms"><button type="button" data-film="gritzo" data-t="6" aria-label="Play Gritzo from 00:06"><span class="fn caps">04</span><span class="ft caps">Gritzo &#183; 00:06</span><span class="fi"><img src="img/sb/spec-ads-04.jpg" alt="" loading="lazy"></span></button></li><li class="fr" style="--d:280ms"><button type="button" data-film="gritzo" data-t="30" aria-label="Play Gritzo from 00:30"><span class="fn caps">05</span><span class="ft caps">Gritzo &#183; 00:30</span><span class="fi"><img src="img/sb/spec-ads-05.jpg" alt="" loading="lazy"></span></button></li><li class="fr" style="--d:350ms"><button type="button" data-film="gozero" data-t="6" aria-label="Play Go Zero from 00:06"><span class="fn caps">06</span><span class="ft caps">Go Zero &#183; 00:06</span><span class="fi"><img src="img/sb/spec-ads-06.jpg" alt="" loading="lazy"></span></button></li><li class="fr" style="--d:420ms"><button type="button" data-film="stablemoney" data-t="13" aria-label="Play Stable Money from 00:13"><span class="fn caps">07</span><span class="ft caps">Stable Money &#183; 00:13</span><span class="fi"><img src="img/sb/spec-ads-07.jpg" alt="" loading="lazy"></span></button></li><li class="fr" style="--d:490ms"><button type="button" data-film="ask" data-t="15" aria-label="Play Perplexity from 00:15"><span class="fn caps">08</span><span class="ft caps">Perplexity &#183; 00:15</span><span class="fi"><img src="img/sb/spec-ads-08.jpg" alt="" loading="lazy"></span></button></li></ol></section>
+<section class="chap"><div><p class="eyebrow caps">The idea</p><h2 class="disp lines">Three seconds<br>to land</h2><div class="ctext" data-r><p>Spec work for brands I like, plus real commercials. Every spot has one job: get the product across before the thumb moves on.</p></div></div><img class="cart" src="img/b3-tubes.webp" alt="" aria-hidden="true" loading="lazy" data-r></section><section class="chap flip"><div><p class="eyebrow caps">What I did</p><h2 class="disp lines">Concept to<br>final cut</h2><div class="ctext" data-r><p>For each spot I wrote the idea, designed the frames and created the motion in After Effects.</p></div></div><img class="cart" src="img/b8-notebook.webp" alt="" aria-hidden="true" loading="lazy" data-r></section>
+
+
+<section class="more" aria-labelledby="more-h"><p class="eyebrow caps" id="more-h">All the films</p><ul class="tiles"><li><button class="tile" type="button" data-film="gritzo" aria-label="Play Gritzo"><span class="tv" style="aspect-ratio:1024/576"><img src="video/gritzo.jpg" alt="" loading="lazy"></span><span class="tt caps">Gritzo</span><span class="td caps">00:36</span></button></li><li><button class="tile" type="button" data-film="razorpay" aria-label="Play Razorpay"><span class="tv" style="aspect-ratio:1024/576"><img src="video/razorpay.jpg" alt="" loading="lazy"></span><span class="tt caps">Razorpay</span><span class="td caps">00:40</span></button></li><li><button class="tile" type="button" data-film="district" aria-label="Play District"><span class="tv" style="aspect-ratio:1024/576"><img src="video/district.jpg" alt="" loading="lazy"></span><span class="tt caps">District</span><span class="td caps">00:42</span></button></li><li><button class="tile" type="button" data-film="stablemoney" aria-label="Play Stable Money"><span class="tv" style="aspect-ratio:1024/576"><img src="video/stablemoney.jpg" alt="" loading="lazy"></span><span class="tt caps">Stable Money</span><span class="td caps">00:34</span></button></li><li><button class="tile" type="button" data-film="gozero" aria-label="Play Go Zero"><span class="tv" style="aspect-ratio:576/1024"><img src="video/gozero.jpg" alt="" loading="lazy"></span><span class="tt caps">Go Zero</span><span class="td caps">00:13</span></button></li><li><button class="tile" type="button" data-film="ask" aria-label="Play Perplexity"><span class="tv" style="aspect-ratio:576/1024"><img src="video/ask.jpg" alt="" loading="lazy"></span><span class="tt caps">Perplexity</span><span class="td caps">00:30</span></button></li></ul></section>
+
+
+<a class="next" href="portfolio-2025.html" data-go=".next b"><img class="canopy" src="img/b9-dish.webp" alt="" aria-hidden="true" data-r><span class="caps">Next experiment</span><b>Portfolio 2025</b></a>
+</main>
+<section class="closing" id="contact" aria-labelledby="c-h">
+<div id="beam" aria-hidden="true"></div>
+<div class="night"><img src="img/a9-night.jpg" alt="" aria-hidden="true" loading="lazy"><span class="glowwin" aria-hidden="true"></span>
+<div class="say"><p class="hand light" aria-hidden="true">messages from the future<br>also accepted</p>
+<h2 id="c-h" class="disp lines">The lab is open<br>after dark</h2>
+<p data-r>Freelance or full-time, a project, a reel or a launch.</p>
+<a class="mailbig" href="mailto:harshksingh100@gmail.com" data-r>harshksingh100@gmail.com</a>
+<div data-r style="margin-top:30px"><a class="btn amb" href="mailto:harshksingh100@gmail.com" ><span class="lbl"><span data-roll>Let's talk</span></span><span class="div"></span><span class="arr"><svg viewBox="0 0 14 14"><path d="M2 12 12 2M4 2h8v8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><svg viewBox="0 0 14 14"><path d="M2 12 12 2M4 2h8v8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></span></a></div></div></div>
+<footer class="foot">
+<div><p class="disp" style="font-size:26px">Harsh Kumar Singh</p><p style="margin:8px 0 0">Motion designer &#183; Noida, India</p></div>
+<div><h3 class="caps">Write to me</h3><p style="margin:0"><a class="mail" href="mailto:harshksingh100@gmail.com">harshksingh100@gmail.com</a><button class="copy" type="button" data-copy="harshksingh100@gmail.com">Copy</button></p><ul class="soc"><li><a href="https://www.behance.net/harsh19_" target="_blank" rel="noopener" data-roll>Behance</a></li><li><a href="https://www.instagram.com/harshmotion/" target="_blank" rel="noopener" data-roll>Instagram</a></li><li><a href="https://www.linkedin.com/in/harshkumarsinghmotiondesigner/" target="_blank" rel="noopener" data-roll>LinkedIn</a></li></ul></div>
+<div><h3 class="caps">Pages</h3><ul><li><a href="index.html#work" data-roll>Work</a></li><li><a href="index.html#profile" data-roll>Profile</a></li><li><a href="index.html#do" data-roll>Skills</a></li></ul></div>
+<div><h3 class="caps">Projects</h3><ul><li><a href="little-later.html" data-roll>Little Later</a></li><li><a href="vietnam.html" data-roll>Vietnam</a></li><li><a href="spec-ads.html" data-roll>Spec ads</a></li><li><a href="portfolio-2025.html" data-roll>Portfolio 2025</a></li><li><a href="metro.html" data-roll>The 8AM Meeting</a></li></ul></div>
+</footer>
+<div class="bar"><span>&#169; 2026 Harsh Kumar Singh</span><span>Lab member no. 001</span></div>
+</section>
+<script src="js/site.js"></script>
+<script>var FILMS={"gritzo": {"src": "video/gritzo.mp4", "poster": "video/gritzo.jpg", "title": "Gritzo", "w": 1024, "h": 576}, "razorpay": {"src": "video/razorpay.mp4", "poster": "video/razorpay.jpg", "title": "Razorpay", "w": 1024, "h": 576}, "district": {"src": "video/district.mp4", "poster": "video/district.jpg", "title": "District", "w": 1024, "h": 576}, "stablemoney": {"src": "video/stablemoney.mp4", "poster": "video/stablemoney.jpg", "title": "Stable Money", "w": 1024, "h": 576}, "gozero": {"src": "video/gozero.mp4", "poster": "video/gozero.jpg", "title": "Go Zero", "w": 576, "h": 1024}, "ask": {"src": "video/ask.mp4", "poster": "video/ask.jpg", "title": "Perplexity", "w": 576, "h": 1024}};</script>
+<script src="js/project.js"></script>
+</body>
+</html>
