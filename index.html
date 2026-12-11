@@ -46,7 +46,8 @@ body.ready #hi{transform:scale(1)}
 .tags .cable{position:absolute;inset:0;width:100%}
 .tag{position:absolute;transform-origin:var(--px) 0;animation:swing 5s ease-in-out infinite alternate}
 .tag img{width:100%}
-.tag span{position:absolute;left:0;right:0;top:30%;bottom:8%;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;color:#1E1D1B}
+.tag .lbl{position:absolute;container-type:size;display:flex;align-items:center;justify-content:center}
+.tag .lbl i{font-style:normal;writing-mode:vertical-rl;color:#1E1D1B;line-height:1;letter-spacing:.06em;font-size:min(12px,calc(100cqh / (var(--n) * 1.12)))}
 @keyframes swing{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 
 /* work */
@@ -84,7 +85,9 @@ body.ready #hi{transform:scale(1)}
 @keyframes bloom{0%{filter:none}30%{filter:brightness(1.25) drop-shadow(0 0 6px rgba(232,161,58,.7))}100%{filter:none}}
 .pix{display:block;margin:-64px 0 0 44px;position:relative;height:46px;width:200px}
 .cbody{padding:6px 24px 0}
-.meta{display:flex;justify-content:space-between;align-items:center;color:#3A3936}
+.meta{display:flex;align-items:flex-start;gap:12px;color:#3A3936}
+.meta svg{flex:none;margin-top:-2px}
+.meta .caps{flex:1;text-align:right;line-height:1.5}
 .meta svg{width:20px;height:20px}
 .card h3{font-size:30px;margin:14px 0 10px}
 .card p{margin:0;font-size:16px;color:var(--ink2)}
@@ -131,7 +134,7 @@ body.ready #hi{transform:scale(1)}
  #hero .roofs{position:relative;top:auto;margin-top:-10vw}#hero .wires{width:70vw;top:0}
  #hero .copy{position:relative;left:auto;top:auto;padding:0 20px;margin-top:-10vw}
  .tags{position:relative;right:auto;top:auto;width:100%;margin-top:30px}
- .whead{grid-template-columns:1fr;padding:0 20px}
+ .whead{grid-template-columns:1fr;padding:0 20px}.pix{margin:6px 0 0 24px}
  .proj{height:auto;padding:40px 0;overflow:hidden}#hero{overflow:hidden}.proj .trunk{position:relative;top:auto;margin:0;width:120vw}.proj .twig{display:none}
  .card,.proj.alt .card{position:relative;top:auto;right:auto;left:auto;transform:none;margin:-14vw auto 0;width:calc(100% - 50px)}
  #do,#profile{grid-template-columns:1fr;padding-left:20px;padding-right:20px}#do .bulb{top:-50vw;width:20vw}
@@ -180,7 +183,7 @@ body.ready #hi{transform:scale(1)}
 </div>
 <div class="tags" aria-label="What I do">
 <img class="cable" src="img/a3-cable.webp" alt="">
-<div class="tag" style="left:14.37%;top:25.48%;width:13.25%;--px:59.6%;animation-delay:0.0s;animation-duration:4.2s"><img src="img/tag1.webp" alt=""><span class="caps">Design</span></div><div class="tag" style="left:31.12%;top:35.29%;width:15.22%;--px:49.3%;animation-delay:-1.3s;animation-duration:4.9s"><img src="img/tag2.webp" alt=""><span class="caps">Animation</span></div><div class="tag" style="left:50.73%;top:36.87%;width:13.81%;--px:51.0%;animation-delay:-2.6s;animation-duration:5.6s"><img src="img/tag3.webp" alt=""><span class="caps">Storytelling</span></div><div class="tag" style="left:69.62%;top:25.82%;width:15.61%;--px:45.1%;animation-delay:-3.9000000000000004s;animation-duration:6.3s"><img src="img/tag4.webp" alt=""><span class="caps">Marketing</span></div>
+<div class="tag" style="left:14.37%;top:25.48%;width:13.25%;--px:59.6%;animation-delay:0.0s;animation-duration:4.2s"><img src="img/tag1.webp" alt=""><span class="lbl" style="top:39.3%;bottom:9.0%;left:8.1%;right:11.9%;--n:6"><i class="caps" lang="en" style="hyphens:manual">Design</i></span></div><div class="tag" style="left:31.12%;top:35.29%;width:15.22%;--px:49.3%;animation-delay:-1.3s;animation-duration:4.9s"><img src="img/tag2.webp" alt=""><span class="lbl" style="top:46.1%;bottom:6.4%;left:5.6%;right:6.7%;--n:9"><i class="caps" lang="en" style="hyphens:manual">Animation</i></span></div><div class="tag" style="left:50.73%;top:36.87%;width:13.81%;--px:51.0%;animation-delay:-2.6s;animation-duration:5.6s"><img src="img/tag3.webp" alt=""><span class="lbl" style="top:30.1%;bottom:9.5%;left:10.2%;right:5.3%;--n:8"><i class="caps" lang="en" style="hyphens:manual">Story&shy;telling</i></span></div><div class="tag" style="left:69.62%;top:25.82%;width:15.61%;--px:45.1%;animation-delay:-3.9000000000000004s;animation-duration:6.3s"><img src="img/tag4.webp" alt=""><span class="lbl" style="top:49.8%;bottom:9.6%;left:5.1%;right:7.6%;--n:9"><i class="caps" lang="en" style="hyphens:manual">Marketing</i></span></div>
 </div>
 </section>
 
@@ -236,7 +239,7 @@ body.ready #hi{transform:scale(1)}
 <div data-r style="margin-top:30px"><a class="btn amb" href="mailto:harshksingh100@gmail.com" ><span class="lbl"><span data-roll>Let's talk</span></span><span class="div"></span><span class="arr"><svg viewBox="0 0 14 14"><path d="M2 12 12 2M4 2h8v8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><svg viewBox="0 0 14 14"><path d="M2 12 12 2M4 2h8v8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></span></a></div></div></div>
 <footer class="foot">
 <div><p class="disp" style="font-size:26px">Harsh Kumar Singh</p><p style="margin:8px 0 0">Motion designer &#183; Noida, India</p></div>
-<div><h3 class="caps">Write to me</h3><p style="margin:0"><a class="mail" href="mailto:harshksingh100@gmail.com">harshksingh100@gmail.com</a><button class="copy" type="button" data-copy="harshksingh100@gmail.com">Copy</button></p><ul class="soc"><li><a href="https://www.behance.net/harsh19_" target="_blank" rel="noopener" data-roll>Behance</a></li><li><a href="https://www.instagram.com/harshmotion/" target="_blank" rel="noopener" data-roll>Instagram</a></li><li><a href="https://www.linkedin.com/in/harshkumarsinghmotiondesigner/" target="_blank" rel="noopener" data-roll>LinkedIn</a></li></ul></div>
+<div><h3 class="caps">Write to me</h3><p style="margin:0"><a class="mail" href="mailto:harshksingh100@gmail.com">harshksingh100@gmail.com</a></p><ul class="soc"><li><a href="https://www.behance.net/harsh19_" target="_blank" rel="noopener" data-roll>Behance</a></li><li><a href="https://www.instagram.com/harshmotion/" target="_blank" rel="noopener" data-roll>Instagram</a></li><li><a href="https://www.linkedin.com/in/harshkumarsinghmotiondesigner/" target="_blank" rel="noopener" data-roll>LinkedIn</a></li></ul></div>
 <div><h3 class="caps">Pages</h3><ul><li><a href="index.html#work" data-roll>Work</a></li><li><a href="index.html#profile" data-roll>Profile</a></li><li><a href="index.html#do" data-roll>Skills</a></li></ul></div>
 <div><h3 class="caps">Projects</h3><ul><li><a href="little-later.html" data-roll>Little Later</a></li><li><a href="vietnam.html" data-roll>Vietnam</a></li><li><a href="spec-ads.html" data-roll>Spec ads</a></li><li><a href="portfolio-2025.html" data-roll>Portfolio 2025</a></li><li><a href="metro.html" data-roll>The 8AM Meeting</a></li></ul></div>
 </footer>
