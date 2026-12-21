@@ -9,17 +9,37 @@ var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
 /* ---------- grain (always, very light) ---------- */
 var g=document.createElement('div');g.id='grain';g.setAttribute('aria-hidden','true');body.appendChild(g);
 
-/* ---------- page entry: paper veil lifts ---------- */
-var veil=document.createElement('div');veil.id='veil';veil.setAttribute('aria-hidden','true');body.appendChild(veil);
-requestAnimationFrame(function(){requestAnimationFrame(function(){body.classList.add('entered');});});
-addEventListener('pageshow',function(e){if(e.persisted){body.classList.add('entered');veil.classList.remove('cover');}});
+/* ---------- page entry: the paper burns away ---------- */
+var BS=4,bc=document.createElement('canvas');bc.id='burn';bc.setAttribute('aria-hidden','true');body.appendChild(bc);
+var bx=bc.getContext('2d'),bw,bh,bn,bimg,paper=[236,235,232];
+(function(){var c=getComputedStyle(root).getPropertyValue('--paper').trim();var m=c.match(/^#([0-9a-f]{6})$/i);if(m){var v=parseInt(m[1],16);paper=[v>>16&255,v>>8&255,v&255];}})();
+function hash(x,y){var h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h);}
+function vnoise(x,y){var xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  var a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+function prep(ox,oy){bw=Math.ceil(innerWidth/BS);bh=Math.ceil(innerHeight/BS);bc.width=bw;bc.height=bh;bimg=bx.createImageData(bw,bh);bn=new Float32Array(bw*bh);
+  var sx=ox/BS,sy=oy/BS,md=Math.hypot(Math.max(sx,bw-sx),Math.max(sy,bh-sy)),seed=Math.random()*100;
+  for(var y=0;y<bh;y++)for(var x=0;x<bw;x++){var n=vnoise(x/14+seed,y/14)*.6+vnoise(x/5+seed,y/5)*.3+vnoise(x/2,y/2+seed)*.1;
+    bn[y*bw+x]=Math.hypot(x-sx,y-sy)/md*.62+n*.38;}}
+function paint(p){var d=bimg.data,i,k,v;for(k=0;k<bn.length;k++){v=bn[k]-p;i=k*4;
+  if(v<0){d[i+3]=0;}else if(v<.025){d[i]=255;d[i+1]=196;d[i+2]=92;d[i+3]=255;}else if(v<.05){d[i]=232;d[i+1]=120;d[i+2]=40;d[i+3]=255;}
+  else if(v<.085){d[i]=34;d[i+1]=28;d[i+2]=22;d[i+3]=255;}else{d[i]=paper[0];d[i+1]=paper[1];d[i+2]=paper[2];d[i+3]=255;}}
+  bx.putImageData(bimg,0,0);}
+function run(from,to,ms,done){var t0=performance.now();(function f(now){var t=Math.min(1,(now-t0)/ms),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  paint(from+(to-from)*e);if(t<1)requestAnimationFrame(f);else done&&done();})(t0);}
+var pt=null;try{pt=JSON.parse(sessionStorage.getItem('burnpt'));sessionStorage.removeItem('burnpt');}catch(e){}
+if(RM){bc.remove();body.classList.add('entered','burn-on');}
+else{prep(pt?pt[0]*innerWidth:innerWidth/2,pt?pt[1]*innerHeight:innerHeight);paint(-.01);body.classList.add('burn-on');
+  requestAnimationFrame(function(){body.classList.add('entered');run(-.01,1.12,950,function(){bc.style.display='none';});});}
+addEventListener('pageshow',function(e){if(e.persisted){bc.style.display='none';body.classList.add('entered');}});
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;try{sessionStorage.setItem('burnpt',JSON.stringify([e.clientX/innerWidth,e.clientY/innerHeight]));}catch(_){}} ,true);
+function burnOut(x,y,go){if(RM){go();return;}prep(x,y);bc.style.display='block';run(1.12,-.01,520,go);}
 
 if(RM)return;
 
 /* ---------- inertia scroll ---------- */
 var lenis=null;
 if(window.Lenis&&FINE){
-  lenis=new Lenis({duration:1.25,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));},wheelMultiplier:.9,smoothWheel:true});
+  lenis=new Lenis({duration:.9,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));},wheelMultiplier:.9,smoothWheel:true});
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
     var id=a.getAttribute('href');if(id.length<2&&id!=='#')return;var t=id==='#'||id==='#top'?0:document.querySelector(id);
     if(t===null)return;e.preventDefault();lenis.scrollTo(t,{offset:0,duration:1.6});});});
@@ -91,6 +111,7 @@ function frame(now){
 requestAnimationFrame(frame);
 
 /* ---------- exit for plain internal links (CRT handles cards) ---------- */
-document.querySelectorAll('a[href$=".html"]:not([data-go]),a[href="index.html"],a[href="./"]').forEach(function(a){a.addEventListener('click',function(e){
-  if(e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;e.preventDefault();var h=a.href;veil.classList.add('cover');setTimeout(function(){location.href=h;},620);});});
+document.querySelectorAll('a[href$=".html"]:not([data-go]),a[href^="index.html"]:not([data-go])').forEach(function(a){a.addEventListener('click',function(e){
+  if(e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;var u=new URL(a.href);if(u.pathname===location.pathname&&u.hash)return;
+  e.preventDefault();burnOut(e.clientX,e.clientY,function(){location.href=a.href;});});});
 })();

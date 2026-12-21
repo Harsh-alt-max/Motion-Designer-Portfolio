@@ -14,7 +14,7 @@ function splitChars(h,lines){var i=0;var parts=lines?h.innerHTML.split(/<br\s*\/
 document.querySelectorAll('.lines').forEach(function(h){if(!h.querySelector('.ch'))splitChars(h,true);});
 document.querySelectorAll('.eyebrow,.lettered').forEach(function(h){if(!h.querySelector('.ch')){splitChars(h,false);io&&0;h.classList.add('chars');}});
 // reveal
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.06,rootMargin:"0px 0px -4% 0px"});
 document.querySelectorAll('[data-r],.lines,.chars,.card,.pix').forEach(function(el){io.observe(el);});
 // clipped art: watch a stand-in box at the same place (a fully clipped element never counts as visible)
 var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target._w.classList.add('in');io2.unobserve(e.target);e.target.remove();}})},{threshold:.15});
