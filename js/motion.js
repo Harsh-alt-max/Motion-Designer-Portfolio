@@ -77,6 +77,7 @@ if(FINE){
   cur=document.createElement('div');cur.id='cur';ring=document.createElement('div');ring.id='ring';ring.innerHTML='<span></span>';
   cur.setAttribute('aria-hidden','true');ring.setAttribute('aria-hidden','true');body.appendChild(ring);body.appendChild(cur);root.classList.add('has-cur');
   document.addEventListener('pointerover',function(e){var t=e.target.closest('a,button,video,.thumb,[data-cur]');
+    if(t&&t.matches('video[controls]')){rts=.6;ring.classList.remove('lab');return;}
     if(!t){rts=1;ring.classList.remove('lab');return;}
     var l=t.getAttribute('data-cur')||(t.matches('.thumb,.tile,video')||t.closest('.thumb,.tile')?'Play':(t.closest('.card')?'Open':''));
     rts=l?2.6:1.9;ring.firstChild.textContent=l;ring.classList.toggle('lab',!!l);});

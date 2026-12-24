@@ -5,9 +5,9 @@
 [data-wipe]{transition:-webkit-mask-position 1.3s var(--out),mask-position 1.3s var(--out),filter 1s ease}
 .ph .wash{transition-duration:1s;transition-delay:.15s}
 /* home: one clean card */
-.proj .chips,.proj .twig,.proj .story,.whead .hand,#do .hand,#do .steps,#do .tubes,#profile .hand,.closing .say .hand{display:none!important}
-.proj .trunk{display:none}
-.proj:first-of-type .trunk{display:block}
+.proj .chips,.proj .story,.whead .hand,#do .hand,#do .steps,#do .tubes,#profile .hand,.closing .say .hand{display:none!important}
+.proj .trunk{opacity:.42}
+.proj .twig{opacity:.32}
 .proj .cbody{padding-bottom:28px}
 .proj .cbody p{max-width:32ch;color:var(--ink2)}
 .proj .card{cursor:pointer}
@@ -20,6 +20,8 @@
 .foot h3{display:none}
 @media (max-width:760px){
  .proj .cbody p{display:none}
+ .proj .twig{display:none}
+ .proj .trunk{opacity:.25}
  .proj{margin-top:70px!important;padding-top:0!important}
  .proj h3{font-size:30px;margin:6px 0 0}
  .proj .cbody{padding-bottom:20px}
